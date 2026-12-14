@@ -1,0 +1,177 @@
+/* All color declarations live here (Nord Wave, from gogh.website/nord-wave) */
+
+/* Palette */
+@define-color base   #212121;
+@define-color blk    #3b4252;
+@define-color brblk  #4c566a;
+@define-color red    #bf616a;
+@define-color grn    #a3be8c;
+@define-color yel    #ebcb8b;
+@define-color blu    #81a1c1;
+@define-color mag    #b48ead;
+@define-color cya    #88c0d0;
+@define-color fg0    #d8dee9;
+@define-color wht    #e5e9f0;
+
+/* Roles (everything below only references these) */
+@define-color module-bg   @base;
+@define-color text        @wht;
+@define-color text-sub    @fg0;
+@define-color text-dim    @brblk;
+@define-color text-on-acc @base;
+@define-color accent      @cya;
+@define-color urgent      @grn;
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: JetBrainsMono Nerd Font Propo, monospace;
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: @module-bg;
+    border-radius: 10px;
+}
+
+#workspaces button {
+    padding: 5px;
+    color: @text-dim;
+    margin-right: 5px;
+}
+
+#workspaces button.active {
+    color: @text-sub;
+}
+
+#workspaces button.focused {
+    color: @text-on-acc;
+    background: @accent;
+    border-radius: 10px;
+}
+
+#workspaces button.urgent {
+    color: @text-on-acc;
+    background: @urgent;
+    border-radius: 10px;
+}
+
+#workspaces button:hover {
+    background: @text;
+    color: @text-on-acc;
+    border-radius: 10px;
+}
+
+#window,
+#clock,
+#battery,
+#pulseaudio,
+#wireplumber,
+#network,
+#bluetooth,
+#cpu,
+#memory,
+#workspaces,
+#tray,
+#backlight,
+#custom-powermenu {
+    background: @module-bg;
+    padding: 0px 10px;
+    margin: 3px 0px;
+    margin-top: 5px;
+    /* border: 1px solid @blk; */
+}
+
+#backlight {
+    border-radius: 10px 0px 0px 10px;
+}
+
+#tray {
+    border-radius: 10px;
+    margin-right: 10px;
+}
+
+#workspaces {
+    background: @module-bg;
+    border-radius: 10px;
+    margin-left: 10px;
+    padding-right: 0px;
+    padding-left: 5px;
+}
+
+#cpu {
+    border-radius: 0px 10px 10px 0px;
+    margin-right: 10px;
+}
+
+#memory {
+    border-radius: 10px 0px 0px 10px;
+}
+
+#window {
+    border-radius: 10px;
+    margin-left: 60px;
+    margin-right: 60px;
+}
+
+#clock {
+    color: @text-sub;
+    border-radius: 10px 10px 10px 10px;
+    margin-left: 5px;
+    border-right: 0px;
+}
+
+#network {
+    color: @text-sub;
+    border-radius: 10px 0px 0px 10px;
+}
+
+#bluetooth {
+    color: @text-sub;
+    border-radius: 0px 10px 10px 0px;
+    margin-right: 10px;
+}
+
+#wireplumber {
+    color: @text-sub;
+    border-left: 0px;
+    border-right: 0px;
+}
+
+#wireplumber.source {
+    border-radius: 10px 0px 0px 10px;
+}
+
+#wireplumber.sink {
+    border-radius: 0px 10px 10px 0px;
+}
+
+#wireplumber.sink.muted {
+    background-color: @blk;
+    color: @red;
+}
+
+#wireplumber.source.muted {
+    background-color: @blk;
+    color: @red;
+}
+
+#battery {
+    color: @text-sub;
+    border-radius: 0px 10px 10px 0px;
+    margin-right: 10px;
+}
+
+#custom-powermenu {
+    color: @text-sub;
+    border-radius: 10px 10px 10px 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+}
