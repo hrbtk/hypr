@@ -1,0 +1,97 @@
+/* ===========================================================
+ *  Shared style for ALL rofi menus (drun, power, wifi, ...)
+ *  Edit colors and layout here; every menu picks it up.
+ * =========================================================== */
+
+configuration {
+  font: "JetBrainsMono Nerd Font 16";
+}
+
+* {
+  /* Palette: Nord Wave (gogh.website/nord-wave), warm accent */
+  bg:      #212121;
+  bg-alt:  #3b4252;
+  sel:     #4c566a;
+  fg:      #d8dee9;
+  accent:  #ebcb8b;
+  urgent:  #bf616a;
+
+  /* Layout */
+  win-width:   520px;
+  win-radius:  12px;
+  win-border:  2px;
+  item-radius: 8px;
+  pad:         12px;
+  gap:         10px;
+
+  background-color: transparent;
+  text-color:       @fg;
+}
+
+window {
+  width:            @win-width;
+  background-color: @bg;
+  border:           @win-border;
+  border-color:     @bg-alt;
+  border-radius:    @win-radius;
+}
+
+mainbox {
+  children: [inputbar, message, listview];
+  padding:  @pad;
+  spacing:  @gap;
+}
+
+inputbar {
+  children:         [entry];
+  background-color: @bg-alt;
+  border-radius:    @item-radius;
+  padding:          10px 12px;
+}
+
+entry {
+  placeholder:       "Search…";
+  placeholder-color: #d8dee9aa;
+}
+
+message {
+  background-color: @bg-alt;
+  border-radius:    @item-radius;
+  padding:          8px 12px;
+}
+
+textbox {
+  text-color: @fg;
+}
+
+listview {
+  columns:      1;
+  lines:        8;
+  spacing:      4px;
+  fixed-height: false;
+  scrollbar:    false;
+}
+
+element {
+  padding:       8px 10px;
+  spacing:       @gap;
+  border-radius: @item-radius;
+}
+
+element selected {
+  background-color: @bg-alt;
+  text-color:       @accent;
+}
+
+element urgent, element selected urgent {
+  text-color: @urgent;
+}
+
+element-text {
+  text-color:     inherit;
+  vertical-align: 0.5;
+}
+
+element-icon {
+  size: 24px;
+}

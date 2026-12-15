@@ -1,14 +1,13 @@
-
 #!/bin/bash
+. "$(dirname "$0")/lib.sh"
 
-chosen=$(printf "Shutdown\nReboot\nLock\nLogout\nSuspend\nHybernate" | rofi -dmenu -i)
+chosen=$(printf 'Lock\nSuspend\nLogout\nReboot\nShutdown\n' |
+  menu "Power" 5 260px -no-show-icons) || exit 0
 
 case "$chosen" in
-	"Shutdown") systemctl poweroff ;;
-	"Reboot") systemctl reboot ;;
-    "Lock") loginctl lock-session ;;
-	"Logout") loginctl terminate-user $USER ;;
-	"Suspend") systemctl suspend ;;
-	"Hybernate") systemscl hybernate ;;
-	*) exit 1 ;;
+  Lock)     loginctl lock-session ;;
+  Suspend)  systemctl suspend ;;
+  Logout)   loginctl terminate-session "$XDG_SESSION_ID" ;;
+  Reboot)   systemctl reboot ;;
+  Shutdown) systemctl poweroff ;;
 esac

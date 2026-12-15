@@ -17,11 +17,12 @@
 @define-color module-bg   @base;
 @define-color text        @wht;
 @define-color text-sub    @fg0;
-@define-color text-dim    @brblk;
+@define-color text-dim    @fg0;
 @define-color text-on-acc @base;
-@define-color accent      @cya;
-@define-color urgent      @grn;
+@define-color accent      @yel;
+@define-color urgent      @red;
 
+/* General */
 * {
     border: none;
     border-radius: 0;
@@ -41,137 +42,119 @@ tooltip {
     border-radius: 10px;
 }
 
-#workspaces button {
-    padding: 5px;
-    color: @text-dim;
-    margin-right: 5px;
-}
-
-#workspaces button.active {
-    color: @text-sub;
-}
-
-#workspaces button.focused {
-    color: @text-on-acc;
-    background: @accent;
-    border-radius: 10px;
-}
-
-#workspaces button.urgent {
-    color: @text-on-acc;
-    background: @urgent;
-    border-radius: 10px;
-}
-
-#workspaces button:hover {
-    background: @text;
-    color: @text-on-acc;
-    border-radius: 10px;
-}
-
-#window,
 #clock,
 #battery,
-#pulseaudio,
 #wireplumber,
 #network,
 #bluetooth,
 #cpu,
+#disk,
 #memory,
 #workspaces,
 #tray,
-#backlight,
 #custom-powermenu {
     background: @module-bg;
     padding: 0px 10px;
-    margin: 3px 0px;
+    margin: 4px 0px;
     margin-top: 5px;
-    /* border: 1px solid @blk; */
-}
-
-#backlight {
-    border-radius: 10px 0px 0px 10px;
-}
-
-#tray {
     border-radius: 10px;
+}
+
+#audio,
+#stats,
+#connections {
+    background: @module-bg;
+    border-radius: 10px;
+    padding: 0px 5px;
+    margin: 4px 0px;
+    margin-top: 5px;
     margin-right: 10px;
 }
+
+/* Left */
 
 #workspaces {
     background: @module-bg;
-    border-radius: 10px;
     margin-left: 10px;
     padding-right: 0px;
-    padding-left: 5px;
+    padding-left: 0px;
 }
 
-#cpu {
-    border-radius: 0px 10px 10px 0px;
-    margin-right: 10px;
-}
-
-#memory {
-    border-radius: 10px 0px 0px 10px;
-}
-
-#window {
+#workspaces button {
+    padding: 5px 10px;
     border-radius: 10px;
-    margin-left: 60px;
-    margin-right: 60px;
+    color: @text-sub;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
 }
 
+#workspaces button:hover {
+    color: @accent;
+}
+
+#workspaces button.active,
+#workspaces button.active:hover {
+    background: @blk;
+    color: @wht;
+}
+
+#workspaces button.urgent {
+    background: @urgent;
+    color: @text-on-acc;
+}
+
+/* Center */
 #clock {
     color: @text-sub;
-    border-radius: 10px 10px 10px 10px;
     margin-left: 5px;
-    border-right: 0px;
+    padding: 0px 15px;
 }
 
-#network {
-    color: @text-sub;
-    border-radius: 10px 0px 0px 10px;
-}
-
-#bluetooth {
-    color: @text-sub;
-    border-radius: 0px 10px 10px 0px;
+/* Right */
+#tray {
+    /* border-radius: 10px; */
     margin-right: 10px;
 }
 
-#wireplumber {
-    color: @text-sub;
-    border-left: 0px;
-    border-right: 0px;
+/* Connections */
+#network.disconnected {
+    color: @urgent;
 }
 
-#wireplumber.source {
-    border-radius: 10px 0px 0px 10px;
+#network.disabled {
+    color: @brblk;
 }
 
-#wireplumber.sink {
-    border-radius: 0px 10px 10px 0px;
+#bluetooth.no-controller {
+    color: @urgent;
 }
 
-#wireplumber.sink.muted {
-    background-color: @blk;
-    color: @red;
+#bluetooth.disabled,
+#bluetooth.disconnected,
+#bluetooth.off {
+    color: @brblk;
 }
 
-#wireplumber.source.muted {
-    background-color: @blk;
-    color: @red;
-}
-
-#battery {
-    color: @text-sub;
-    border-radius: 0px 10px 10px 0px;
-    margin-right: 10px;
+/* Audio */
+#wireplumber.muted {
+    color: @urgent;
 }
 
 #custom-powermenu {
     color: @text-sub;
-    border-radius: 10px 10px 10px 10px;
     margin-right: 10px;
-    margin-left: 10px;
+}
+
+/* Accent only on interaction */
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#wireplumber:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#custom-powermenu:hover {
+    color: @accent;
 }

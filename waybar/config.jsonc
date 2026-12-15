@@ -5,6 +5,7 @@
     "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
+    "reload_style_on_change": true,
     "height": 0,
     "modules-left": [
         "hyprland/workspaces"
@@ -12,12 +13,9 @@
     "modules-center": ["clock"],
     "modules-right": [
         "tray",
-        "memory",
-        "cpu",
-        "network",
-        "bluetooth",
-        "wireplumber#source",
-        "wireplumber#sink",
+        "group/stats",
+        "group/connections",
+        "group/audio",
         "custom/powermenu"
     ],
 
@@ -35,9 +33,14 @@
 
     "clock": {
         "format": "{:%a %d %R}",
-        "interval": 1,
+        "interval": 60,
         "rotate": 0,
         "tooltip-format": "<tt>{calendar}</tt>",
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
         "calendar": {
             "mode": "month",
             "mode-mon-col": 3,
@@ -46,52 +49,57 @@
             "format": {
                 "months": "<span color='#d8dee9'><b>{}</b></span>",
                 "weekdays": "<span color='#d8dee9'><b>{}</b></span>",
-                "today": "<span color='#d8dee9'><b>{}</b></span>",
+                "today": "<span color='#ebcb8b'><b>{}</b></span>",
                 "days": "<span color='#4c566a'><b>{}</b></span>"
             }
         }
     },
 
-    "battery": {
-        "states": {
-            "good": 95,
-            "warning": 30,
-            "critical": 20
-        },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-alt": "{time} {icon}",
-        "format-icons": ["󰂃", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    "group/stats": {
+        "orientation": "inherit",
+        "modules": ["cpu", "memory", "disk"]
     },
-
 
     "memory": {
        "interval": 10,
-        "format": " {percentage}%",
-        "format-alt": " {used:0.1f}GB",
+        "format": "",
         "max-length": 10,
-        "tooltip": true,
-        "tooltip-format": " {used:0.1f}GB/{total:0.1f}GB"
+        "tooltip-format": "RAM:\n{percentage}% ({used:0.1f}GB/{total:0.1f}GB)",
+        "on-click": "flatpak run net.nokyan.Resources"
     },
 
     "cpu": {
         "interval": 10,
-        "format": "󰍛 {usage}%",
-        "format-alt": "{icon0}{icon1}{icon2}{icon3}",
-        "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+        "format": "󰍛",
+        "tooltip": true,
+        "on-click": "flatpak run net.nokyan.Resources"
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "",
+        "paths": ["/"],
+        "separator": " ",
+        "tooltip-format": "Disk {path}:\n{percentage_free}% ({free}/{total})",
+        "on-click": "gnome-disks"
+    },
+
+    "group/connections": {
+        "orientation": "inherit",
+        "modules": ["network", "bluetooth"]
     },
 
     "network": {
         "tooltip": true,
-        "format-wifi": "  {essid}",
+        "on-click": "~/.config/rofi/scripts/wifi.sh",
+        "format-wifi": "",
         "format-ethernet": "󰈀",
-        "tooltip-format-wifi": "Network: <big><b>{essid}</b></big>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
-        "tooltip-format-ethernet": "Interface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
+        "tooltip-format-wifi": "Network: <big><b>{essid}</b></big>\nDown: <b>{bandwidthDownBytes}</b>\nUp: <b>{bandwidthUpBytes}</b>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
+        "tooltip-format-ethernet": "Down: <b>{bandwidthDownBytes}</b>\nUp: <b>{bandwidthUpBytes}</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
         "format-linked": "󰈀 {ifname} (No IP)",
-        "format-disconnected": "󰖪 ",
+        "format-disconnected": "󰖪",
+        "format-disabled": "󰪎",
         "tooltip-format-disconnected": "Disconnected",
-        "format-alt": "<span foreground='#99ffdd'> {bandwidthDownBytes}</span> <span foreground='#ffcc66'> {bandwidthUpBytes}</span>",
         "interval": 2
     },
 
@@ -101,8 +109,8 @@
         "format-off": "󰂲",
         "format-disabled": "󰂲",
         "format-no-controller": "󰂲",
-        "format-connected": "󰂱 {device_alias}",
-        "format-connected-battery": "󰂱 {device_alias} {icon} {device_battery_percentage}%",
+        "format-connected": "󰂱",
+        "format-connected-battery": "󰂱 {icon}",
         "format-icons": ["󰤾", "󰤿", "󰥀", "󰥁", "󰥂", "󰥃", "󰥄", "󰥅", "󰥆", "󰥈"],
         "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
         "tooltip-format-off": "{controller_alias}\t{controller_address}\n\nBluetooth is off",
@@ -110,7 +118,13 @@
         "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-        "on-click": "blueman-manager"
+        "on-click": "~/.config/rofi/scripts/bluetooth.sh",
+        "on-click-right": "blueman-manager"
+    },
+
+    "group/audio": {
+        "orientation": "inherit",
+        "modules": ["wireplumber#source", "wireplumber#sink"]
     },
 
     "wireplumber#sink": {
@@ -118,7 +132,7 @@
         "format": "{icon}",
         "format-muted": "",
         "format-icons": ["", "", ""],
-        "on-click-right": "helvum",
+        "on-click-right": "~/.config/rofi/scripts/audio.sh output",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5,
         "tooltip-format": "{icon} {volume}%"
@@ -129,32 +143,8 @@
         "format": "",
         "format-muted": "",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click-right": "~/.config/rofi/scripts/audio.sh input",
         "tooltip": false
-    },
-
-    "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "tooltip": false,
-        "format-muted": "  Muted",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-scroll-up": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
-        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-        "scroll-step": 5,
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["","", "", ""]
-        }
-    },
-
-    "pulseaudio#microphone": {
-        "format-source": "",
-        "format-source-muted": " ",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
     },
 
     "custom/powermenu": {

@@ -1,7 +1,15 @@
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-    output   = "Virtual-1",
-    mode     = "2560x1440@60",
+    output   = "DP-3",
+    mode     = "2560x1440@75",
+    position = "auto",
+    scale    = "auto",
+})
+
+-- Fallback for any other monitor (real hardware)
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
     position = "auto",
     scale    = "auto",
 })
@@ -30,7 +38,10 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("waybar")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
-  hl.exec_cmd("swaybg -o Virtual-1 -i ~/Pictures/wallpapers/1.jpg -m fill &")
+  hl.exec_cmd("swaybg -o '*' -i ~/Pictures/wallpapers/1.png -m fill")
+  hl.exec_cmd("mako")                                    -- notifications
+  hl.exec_cmd("systemctl --user start hyprpolkitagent")  -- password prompts
+  hl.exec_cmd("hypridle")                                -- idle and lock
 end)
 
 
@@ -73,11 +84,11 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 10,
 
-        border_size = 4,
+        border_size = 2,
 
         col = {
-            active_border   = "#88c0d0",
-            inactive_border = "#81a1a1",
+            active_border   = "#d8dee9",
+            inactive_border = "#3b4252",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -190,8 +201,8 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        force_default_wallpaper = 0,
+        disable_hyprland_logo   = true,
     },
 })
 
@@ -235,14 +246,6 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/configuring/core/devices/ for more
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
-
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
@@ -255,8 +258,16 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("~/.config/rofi/scripts/powermenu.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
--- hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+-- Rofi menus (all in ~/.config/rofi/scripts, styled by ~/.config/rofi/theme.rasi)
+local menus = "~/.config/rofi/scripts/"
+hl.bind(mainMod .. " + V",      hl.dsp.exec_cmd(menus .. "clipboard.sh"))
+hl.bind(mainMod .. " + A",      hl.dsp.exec_cmd(menus .. "audio.sh"))
+hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(menus .. "wifi.sh"))
+hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(menus .. "bluetooth.sh"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(menus .. "emoji.sh"))
+hl.bind(mainMod .. " + Shift + S", hl.dsp.exec_cmd(menus .. "screenshot.sh"))
+hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -266,6 +277,11 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Move window with mainMod + SHIFT + arrow keys
+for _, d in ipairs({ "left", "right", "up", "down" }) do
+    hl.bind(mainMod .. " + SHIFT + " .. d, hl.dsp.window.move({ direction = d }))
+end
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
