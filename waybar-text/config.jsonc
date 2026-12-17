@@ -13,6 +13,7 @@
     "modules-center": ["clock"],
     "modules-right": [
         "tray",
+        "hyprland/language",
         "group/stats",
         "group/connections",
         "group/audio",
@@ -27,6 +28,15 @@
         "persistent-workspaces": {
             "*": 5
         }
+    },
+
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "🇺🇸",
+        "format-uk": "🇺🇦",
+        "tooltip": true,
+        "tooltip-format": "{long}",
+        "on-click": "hyprctl switchxkblayout current next"
     },
 
     "tray": {

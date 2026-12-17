@@ -52,6 +52,7 @@ tooltip {
 #memory,
 #workspaces,
 #tray,
+#language,
 #custom-powermenu {
     background: @module-bg;
     padding: 0px 10px;
@@ -114,7 +115,10 @@ tooltip {
 
 /* Right */
 #tray {
-    /* border-radius: 10px; */
+    margin-right: 10px;
+}
+
+#language {
     margin-right: 10px;
 }
 

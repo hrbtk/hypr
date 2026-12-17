@@ -224,7 +224,7 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout  = "us,ua",
         kb_variant = "",
         kb_model   = "",
         kb_options = "",
@@ -266,11 +266,13 @@ hl.bind(mainMod .. " + W",      hl.dsp.exec_cmd(menus .. "wifi.sh"))
 hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(menus .. "bluetooth.sh"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(menus .. "emoji.sh"))
 hl.bind(mainMod .. " + Shift + S", hl.dsp.exec_cmd(menus .. "screenshot.sh"))
+hl.bind(mainMod .. " + Shift + R", hl.dsp.exec_cmd("killall waybar && waybar"))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("hyprctl switchxkblayout current next"), { description = "Switch to next keyboard layout" })
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -366,3 +368,4 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
