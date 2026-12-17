@@ -1,0 +1,154 @@
+/* All color declarations live here (Nord Wave, from gogh.website/nord-wave) */
+
+/* Palette */
+@define-color base   #212121;
+@define-color blk    #3b4252;
+@define-color brblk  #4c566a;
+@define-color red    #bf616a;
+@define-color grn    #a3be8c;
+@define-color yel    #ebcb8b;
+@define-color blu    #81a1c1;
+@define-color mag    #b48ead;
+@define-color cya    #88c0d0;
+@define-color fg0    #d8dee9;
+@define-color wht    #e5e9f0;
+
+/* Roles (everything below only references these) */
+@define-color module-bg   @base;
+@define-color text        @wht;
+@define-color text-dim    @brblk;
+@define-color accent      @yel;
+@define-color urgent      @red;
+
+/* General */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: JetBrainsMono Nerd Font Propo, monospace;
+    font-weight: bold;
+    font-size: 16px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: @module-bg;
+    border-radius: 10px;
+}
+
+#clock,
+#battery,
+#wireplumber,
+#network,
+#bluetooth,
+#cpu,
+#disk,
+#memory,
+#workspaces,
+#tray,
+#custom-powermenu {
+    background: @module-bg;
+    padding: 0px 10px;
+    margin: 4px 0px;
+    margin-top: 5px;
+    border-radius: 10px;
+}
+
+#audio,
+#stats,
+#connections {
+    background: @module-bg;
+    border-radius: 10px;
+    padding: 0px 5px;
+    margin: 4px 0px;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+/* Left */
+
+#workspaces {
+    background: @module-bg;
+    margin-left: 10px;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+#workspaces button {
+    padding: 5px 10px;
+    border-radius: 10px;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+}
+
+#workspaces button.empty {
+    color: @text-dim;
+}
+
+
+#workspaces button.urgent {
+    color: @urgent;
+}
+
+#workspaces button.active,
+#workspaces button.active:hover {
+    color: @accent;
+}
+
+/* Center */
+#clock {
+    margin-left: 5px;
+    padding: 0px 15px;
+}
+
+/* Right */
+#tray {
+    /* border-radius: 10px; */
+    margin-right: 10px;
+}
+
+/* Connections */
+#network.disconnected {
+    color: @urgent;
+}
+
+#network.disabled {
+    color: @text-dim;
+}
+
+#bluetooth.no-controller {
+    color: @urgent;
+}
+
+#bluetooth.disabled,
+#bluetooth.disconnected,
+#bluetooth.off {
+    color: @text-dim;
+}
+
+/* Audio */
+#wireplumber.muted {
+    color: @urgent;
+}
+
+#custom-powermenu {
+    margin-right: 10px;
+}
+
+/* Accent only on interaction */
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#wireplumber:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#custom-powermenu:hover {
+    color: @accent;
+}

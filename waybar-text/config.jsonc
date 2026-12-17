@@ -1,0 +1,158 @@
+{
+    "layer": "top",
+    "position": "top",
+    "mode": "dock",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "reload_style_on_change": true,
+    "height": 0,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "tray",
+        "group/stats",
+        "group/connections",
+        "group/audio",
+        "custom/powermenu"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "on-click": "activate",
+        "format": "{icon}",
+        "persistent-workspaces": {
+            "*": 5
+        }
+    },
+
+    "tray": {
+        "icon-size": 13,
+        "spacing": 10
+    },
+
+    "clock": {
+        "format": "{:%a %d %R}",
+        "interval": 60,
+        "rotate": 0,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "on-scroll": 1,
+            "on-click-right": "mode",
+            "format": {
+                "months": "<span color='#d8dee9'><b>{}</b></span>",
+                "weekdays": "<span color='#d8dee9'><b>{}</b></span>",
+                "today": "<span color='#ebcb8b'><b>{}</b></span>",
+                "days": "<span color='#4c566a'><b>{}</b></span>"
+            }
+        }
+    },
+
+    "group/stats": {
+        "orientation": "inherit",
+        "modules": ["cpu", "custom/separator", "memory", "custom/separator", "disk"]
+    },
+
+    "memory": {
+       "interval": 10,
+        "format": "RAM: {percentage}%",
+        "max-length": 10,
+        "tooltip-format": "RAM:\n{percentage}% ({used:0.1f}GB/{total:0.1f}GB)",
+        "on-click": "flatpak run net.nokyan.Resources"
+    },
+
+    "cpu": {
+        "interval": 10,
+        "format": "CPU: {usage}%",
+        "tooltip": true,
+        "on-click": "flatpak run net.nokyan.Resources"
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "HDD: {percentage_free}%",
+        "paths": ["/"],
+        "separator": " ",
+        "tooltip-format": "Disk {path}:\n{percentage_free}% ({free}/{total})",
+        "on-click": "gnome-disks"
+    },
+
+    "group/connections": {
+        "orientation": "inherit",
+        "modules": ["network", "custom/separator", "bluetooth"]
+    },
+
+    "network": {
+        "tooltip": true,
+        "on-click": "~/.config/rofi/scripts/wifi.sh",
+        "format-wifi": "WIFI",
+        "format-ethernet": "ETH",
+        "tooltip-format-wifi": "Network: <big><b>{essid}</b></big>\nDown: <b>{bandwidthDownBytes}</b>\nUp: <b>{bandwidthUpBytes}</b>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
+        "tooltip-format-ethernet": "Down: <b>{bandwidthDownBytes}</b>\nUp: <b>{bandwidthUpBytes}</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>",
+        "format-linked": "LAN",
+        "format-disconnected": "DIS",
+        "format-disabled": "OFF",
+        "tooltip-format-disconnected": "Disconnected",
+        "interval": 2
+    },
+
+    "bluetooth": {
+        "format": "BLT",
+        "format-on": "BLT",
+        "format-off": "<s>BLT</s>",
+        "format-disabled": "<s>BLT</s>",
+        "format-no-controller": "<s>BLT: N/C</s>",
+        "format-connected": "BLT",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-off": "{controller_alias}\t{controller_address}\n\nBluetooth is off",
+        "tooltip-format-disabled": "{controller_alias}\t{controller_address}\n\nBluetooth is disabled",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "~/.config/rofi/scripts/bluetooth.sh",
+        "on-click-right": "blueman-manager"
+    },
+
+    "group/audio": {
+        "orientation": "inherit",
+        "modules": ["wireplumber#source", "custom/separator", "wireplumber#sink"]
+    },
+
+    "wireplumber#sink": {
+        "node-type": "Audio/Sink",
+        "format": "VOL",
+        "format-muted": "<s>VOL</s>",
+        "on-click-right": "~/.config/rofi/scripts/audio.sh output",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5,
+        "tooltip-format": "VOL {volume}%"
+    },
+
+    "wireplumber#source": {
+        "node-type": "Audio/Source",
+        "format": "MIC",
+        "format-muted": "<s>MIC</s>",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click-right": "~/.config/rofi/scripts/audio.sh input",
+        "tooltip-format": "MIC {volume}%"
+    },
+
+    "custom/powermenu": {
+        "format": "PWR",
+        "on-click": "~/.config/rofi/scripts/powermenu.sh"
+    },
+
+    "custom/separator": {
+        "format": "|"
+    }
+
+}
